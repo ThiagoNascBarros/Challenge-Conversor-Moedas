@@ -65,8 +65,22 @@ public class Main {
         }
     }
 
-    private static double ConversionRate(JsonObject json) {
-        return json.get(EMemberField.CONVERSAO.getValue()).getAsDouble();
+    // Receives JSON to retrieve the "conversion_rate" field
+    private static double ConversionRate(JsonObject json, double value) {
+        double valueNotConvert = json.get(EMemberField.CONVERSAO.getValue()).getAsDouble();
+        return value * valueNotConvert;
+    }
+
+    private static String[] SelectCoinsConvert(int numberSelect) {
+        return switch (numberSelect) {
+            case 1 -> new String[]{"USD", "BRL"};
+            case 2 -> new String[]{"BRL", "USD"};
+            case 3 -> new String[]{"USD", "ARS"};
+            case 4 -> new String[]{"BOB", "BRL"};
+            case 5 -> new String[]{"CLP", "BRL"};
+            case 6 -> new String[]{"COP", "BRL"};
+            default -> new String[]{};
+        };
     }
 
 }
