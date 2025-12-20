@@ -53,15 +53,17 @@ public class Main {
                     .GET()
                     .build();
 
-        try {
-            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            try {
+                HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
-            JsonElement elemento = JsonParser.parseString(response.body());
-            JsonObject objectRoot = elemento.getAsJsonObject();
+                JsonElement element = JsonParser.parseString(response.body());
+                JsonObject json = element.getAsJsonObject();
+                var conversion = ConversionRate(json, valueForConvert);
 
-            System.out.println();
-        } catch (IOException | InterruptedException e) {
-            throw new RuntimeException(e.getMessage());
+                System.out.printf("\nValor convertido: %.2f\n\n", conversion);
+            } catch (IOException | InterruptedException e) {
+                throw new RuntimeException(e.getMessage());
+            }
         }
     }
 
