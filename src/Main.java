@@ -16,8 +16,26 @@ public class Main {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         Gson gson = new Gson().newBuilder().create();
+        String coinPrimary, coinSecondary;
+        int option = 0;
+        final var KEY = "";
+            System.out.println("=============== Bem-vindo ao Conversor de Moedas ===============\n" +
+                    "1. Dolár para Real Brasileiro\n" +
+                    "2. Real Brasileiro para Dolár \n" +
+                    "3. Dolár para Peso argentino\n" +
+                    "4. Dinheiro Boliviano para Real Brasileiro\n" +
+                    "5. Peso chileno para Real Brasileiro\n" +
+                    "6. Peso colombiano para Real Brasileiro\n" +
+                    "7. Sair\n" +
+                    "============================================================\n" +
+                    "Digite sua opção: ");
 
         var URL = "https://v6.exchangerate-api.com/v6/ae894c02ce83c68bafa268bd/pair/BRL/USD";
+            option = input.nextInt();
+            if (option == 7) {
+                System.out.println("\nVolte sempre que quiser converter suas moedas!");
+                break;
+            }
 
         HttpClient client = HttpClient.newHttpClient();
         HttpRequest request = HttpRequest.newBuilder()
