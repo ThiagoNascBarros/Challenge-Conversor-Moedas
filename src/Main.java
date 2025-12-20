@@ -15,16 +15,17 @@ public class Main {
         final var KEY = "";
 
         while (true) {
-            System.out.println("=============== Bem-vindo ao Conversor de Moedas ===============\n" +
-                    "1. Dolár para Real Brasileiro\n" +
-                    "2. Real Brasileiro para Dolár \n" +
-                    "3. Dolár para Peso argentino\n" +
-                    "4. Dinheiro Boliviano para Real Brasileiro\n" +
-                    "5. Peso chileno para Real Brasileiro\n" +
-                    "6. Peso colombiano para Real Brasileiro\n" +
-                    "7. Sair\n" +
-                    "============================================================\n" +
-                    "Digite sua opção: ");
+            System.out.println("""
+                    =============== Bem-vindo ao Conversor de Moedas ===============
+                    1. Dolár para Real Brasileiro
+                    2. Real Brasileiro para Dolár\s
+                    3. Dolár para Peso argentino
+                    4. Dinheiro Boliviano para Real Brasileiro
+                    5. Peso chileno para Real Brasileiro
+                    6. Peso colombiano para Real Brasileiro
+                    7. Sair
+                    ================================================================
+                    Digite sua opção:\s""");
 
             option = input.nextInt();
             if (option == 7) {
