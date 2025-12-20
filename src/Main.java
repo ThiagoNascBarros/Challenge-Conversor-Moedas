@@ -15,10 +15,11 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
-        Gson gson = new Gson().newBuilder().create();
         String coinPrimary, coinSecondary;
         int option = 0;
         final var KEY = "";
+
+        while (true) {
             System.out.println("=============== Bem-vindo ao Conversor de Moedas ===============\n" +
                     "1. Dolár para Real Brasileiro\n" +
                     "2. Real Brasileiro para Dolár \n" +
@@ -30,18 +31,27 @@ public class Main {
                     "============================================================\n" +
                     "Digite sua opção: ");
 
-        var URL = "https://v6.exchangerate-api.com/v6/ae894c02ce83c68bafa268bd/pair/BRL/USD";
             option = input.nextInt();
             if (option == 7) {
                 System.out.println("\nVolte sempre que quiser converter suas moedas!");
                 break;
             }
 
-        HttpClient client = HttpClient.newHttpClient();
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(URL))
-                .GET()
-                .build();
+            String[] coins = SelectCoinsConvert(option);
+
+            coinPrimary = coins[0];
+            coinSecondary = coins[1];
+
+            System.out.println("Digite o valor que você quer converter de " + coinPrimary.trim() + " para " + coinSecondary.trim() + ": ");
+            var valueForConvert = input.nextDouble();
+
+            var URL = "https://v6.exchangerate-api.com/v6/" + KEY + "/pair/" + coinPrimary + "/" + coinSecondary;
+
+            HttpClient client = HttpClient.newHttpClient();
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(URL))
+                    .GET()
+                    .build();
 
         try {
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
